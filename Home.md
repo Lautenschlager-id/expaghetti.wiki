@@ -7,13 +7,13 @@
 Currently it's intended to run in <u>any</u> 5.x version of Lua without major differences.
 
 ## Regular Expressions
-- [[Anchors]] <sub>^$</sub>
-- [[Alternates]] <sub>|</sub>
-- [[Character Classes]] <sub>%x</sub>
-- [[Groups]] <sub>(abc)</sub>
-- [[Magic Characters]] <sub>^.+</sub>
-- [[Quantifiers]] <sub>x{1,2}</sub>
-- [[Sets]] <sub>[abc]</sub>
+- [[Anchor]] <sub>^$</sub>
+- [[Alternate]] <sub>|</sub>
+- [[Character Class]] <sub>%x</sub>
+- [[Group]] <sub>(abc)</sub>
+- [[Magic Character]] <sub>^.+</sub>
+- [[Quantifier]] <sub>x{1,2}</sub>
+- [[Set]] <sub>[abc]</sub>
 
 ## Library
 - [[Parser]]

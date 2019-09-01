@@ -1,4 +1,4 @@
-## Sets
+## Set
 Sets delimit a range of unique characters for the regular expression.
 
 - **\[abc\]** → Normal set will check whether the character is `a`, `b` or `c`.

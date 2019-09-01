@@ -1,4 +1,4 @@
-## Groups
+## Group
 Groups combine a sequence of expressions to be manipulated together.<br>
 They also work like captures, which are returned as data extraction.
 

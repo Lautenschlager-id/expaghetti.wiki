@@ -1,4 +1,4 @@
-## Character classes
+## Character Class
 Character classes delimit specific sets without the need of typing them directly.<br>
 By using an upper case class, the expected behavior will be exactly the opposite of the real effect, reading `%A` as `anything but %a`.
 

@@ -1,4 +1,4 @@
-## Quantifiers
+## Quantifier
 Quantifiers will match consecutive expressions in a specified quantity.
 
 - **{2,}** → Matches two or more occurrences of the expression.
