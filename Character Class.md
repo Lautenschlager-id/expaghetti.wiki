@@ -15,4 +15,4 @@ By using an upper case class, the expected behavior will be exactly the opposite
 | %u       | Matches upper case letters, equivalent to `[A-Z]`.                                                                                                            |
 | %w       | Matches any alphanumeric character, equivalent to `[a-zA-Z0-9_]` or `[%a%d_]`.                                                                                |
 | %%       | Represents the literal character '%'.                                                                                                                         |
-| %magic   | Represents the [magic character](#magic-characters) as literal.                                                                                               |
+| %magic   | Represents the [[Magic Character]] as literal.                                                                                                                |

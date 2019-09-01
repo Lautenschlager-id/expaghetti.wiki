@@ -1,4 +1,4 @@
-# Tree
+## Tree
 The regex is built as a tree in the following format:
 
 ```Lua

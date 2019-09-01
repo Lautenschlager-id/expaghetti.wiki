@@ -13,10 +13,13 @@ Currently it's intended to run in <u>any</u> 5.x version of Lua without major di
 - [[Group]] <sub>(abc)</sub>
 - [[Magic Character]] <sub>^.+</sub>
 - [[Quantifier]] <sub>x{1,2}</sub>
+	- [Lazy](Quantifier#lazy)
 - [[Set]] <sub>[abc]</sub>
+	- [Range](Set#range)
 
 ## Library
 - [[Parser]]
+	- [Tree](Parser#tree)
 - [[Matcher]]
 - [[Util]]
 - [[Handlers]]
