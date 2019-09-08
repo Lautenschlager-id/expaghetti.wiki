@@ -7,9 +7,9 @@
 - [[Group]] <sub>(abc)</sub>
 - [[Magic Character]] <sub>^.+</sub>
 - [[Quantifier]] <sub>x{1,2}</sub>
-	- [Lazy](Quantifier#lazy)
+	- [Lazy](Quantifier#lazy) <sub>x+?</sub>
 - [[Set]] <sub>[abc]</sub>
-	- [Range](Set#range)
+	- [Range](Set#range) <sub>[a-c]</sub>
 
 ### Library
 - [[Parser]]

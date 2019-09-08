@@ -1,4 +1,4 @@
-## Magic character
+## Magic Character
 Magic characters have a special behavior unless specified that they need to be literal characters.
 
 | Character | Effect                                                                                                                                                        |
@@ -7,7 +7,7 @@ Magic characters have a special behavior unless specified that they need to be l
 | $         | Matches the end of the string.                                                                                                                                |
 | [         | Opens a [[Set]].                                                                                                                                              |
 | ]         | Closes a [[Set]].                                                                                                                                             |
-| -         | Delimits a **range** <sub>(@[[Set]])</sub> and only is special                                                                                                |
+| -         | Delimits a **range** <sub>(@[[Set]])</sub> and only is special inside [[Set]]s.                                                                               |
 | (         | Opens a [[Group]].                                                                                                                                            |
 | )         | Closes a [[Group]].                                                                                                                                           |
 | .         | Represents any character but break lines.                                                                                                                     |
