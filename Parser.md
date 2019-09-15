@@ -10,7 +10,7 @@ The regex is built as a tree in the following format:
 	{ -- Set
 		type = "set", -- Set's object name
 		_hasValue = false, -- Whether the set is still empty
-		negated = false, -- Whether it's a negated set
+		_negated = false, -- Whether it's a negated set
 		_rangeIndex = 1, -- The number of ranges in the set
 		_min = { -- The list of minimum values of the ranges
 			[1] = '', -- Minimum value of the first range
@@ -19,7 +19,7 @@ The regex is built as a tree in the following format:
 			[1] = '', -- Maximum value of the first range
 		},
 		_setIndex = 1, -- The number of sets (character classes) in the set
-		_sets = { -- The list of sets (character classes)
+		_set = { -- The list of sets (character classes)
 			[1] = ... -- The set that represents the first character class
 		},
 		[c] = true -- Literal character as index
@@ -27,11 +27,14 @@ The regex is built as a tree in the following format:
 	{ -- Group
 		type = "group", -- Group's object name
 		_behind = false, -- Whether the ground is a lookbehind
-		_effect = "", -- The group effect, if there's any: ':' (non-capturing), '=' (positive lookahead), '!' (negative lookahead)
+		effect = "", -- The group effect, if there's any: ':' (non-capturing), '=' (positive lookahead), '!' (negative lookahead)
 		_index = 2, -- The number of characters in the group expression
 		tree = { -- A tree
-			[1] = '', -- Literal character of the expression
-			[2] = { ... }, -- An object, like sets or quantifiers.
+			_index = 2, -- The number of objects in the tree
+			stack = {
+				[1] = '', -- Literal character of the expression
+				[2] = { ... }, -- An object, like sets or quantifiers.
+			}
 		}
 	},
 	{ -- Quantifier
