@@ -46,9 +46,9 @@ The regex is built as a tree in the following format:
 	},
 	{ -- Alternate
 		type = "alternate", -- Alternate's object name
-		exp = { -- A list of alternative expressions, trees
-			[1] = { ... }, -- Expression 1
-			[2] = { ... } -- Expression 2
+		trees = { -- A list of alternative trees
+			[1] = { ... }, -- Tree 1
+			[2] = { ... } -- Tree 2
 		}
 	},
 	{ -- Position capture
