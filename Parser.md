@@ -47,6 +47,7 @@ The regex is built as a tree in the following format:
 	{ -- Alternate
 		type = "alternate", -- Alternate's object name
 		trees = { -- A list of alternative trees
+			_index = 2, -- The number of alternatives
 			[1] = { ... }, -- Tree 1
 			[2] = { ... } -- Tree 2
 		}
