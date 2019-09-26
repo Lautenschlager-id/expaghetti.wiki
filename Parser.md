@@ -40,7 +40,7 @@ The regex is built as a tree in the following format:
 	{ -- Quantifier
 		type = "quantifier", -- Quantifier's object name
 		_index = 1, -- The current index of the quantifer: 1 or 2
-		isLazy = false, -- Whether the quantifier is lazy or greedy
+		effect = '', -- If the quantifier is lazy, atomic or normal (greedy = nil)
 		[1] = nil, -- The minimum value of the quantifier, if set
 		[2] = nil -- The maximum value of the quantifier, if set
 	},
