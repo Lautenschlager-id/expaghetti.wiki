@@ -10,7 +10,7 @@ Magic characters have a special behavior unless specified that they need to be l
 | -         | Delimits a **range** <sub>(@[[Set]])</sub> and only is special inside [[Set]]s.                                                                               |
 | (         | Opens a [[Group]].                                                                                                                                            |
 | )         | Closes a [[Group]].                                                                                                                                           |
-| .         | Represents any character but break lines.                                                                                                                     |
+| .         | Represents any character but EOL (end of line).                                                                                                               |
 | %         | Escapes magic characters to behave as literal characters or triggers [[Character Class]]es.                                                                   |
 | {         | Opens a [[Quantifier]].                                                                                                                                       |
 | }         | Closes a [[Quantifier]].                                                                                                                                      |

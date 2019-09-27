@@ -5,14 +5,15 @@ By using an upper case class, the expected behavior will be exactly the opposite
 | Class    | Effect                                                                                                                                                        |
 | :-:      | -                                                                                                                                                             |  
 | %a       | Matches insensitive case letters, equivalent to `[a-zA-Z]`.                                                                                                   |
-| %b       | Matches a boundary between an alphanumeric character and a non-alphanumeric character.                                                                        | 
 | %c`X`    | Matches an escaped control character, and the parameter `X` needs to be a letter within `A` and `Z`. <sub>assuming `A`=`\001` and `Z`=`\026`</sub>            |
 | %d       | Matches integer numbers, equivalent to `[0-9]`.                                                                                                               |
 | %e`FFFF` | Matches an unicode character, and the parameter `FFFF` needs to be (a codepoint) exactly four valid hexadecimal characters. <sub>equivalent of `\uFFFF`</sub> |
 | %h or %x | Matches an hexadecial number, equivalent to `[0-9a-fA-F]`.                                                                                                    |
 | %l       | Matches lower case letters, equivalent to `[a-z]`.                                                                                                            |
+| %p       | Matches any puntuaction character, equivalent to ``[!-/:-@[-`{-~]``.                                                                                          |
 | %s       | Matches any whitespace character, equivalent to `[\f\n\r\t ]`.                                                                                                |
 | %u       | Matches upper case letters, equivalent to `[A-Z]`.                                                                                                            |
 | %w       | Matches any alphanumeric character, equivalent to `[a-zA-Z0-9_]` or `[%a%d_]`.                                                                                |
+| .        | Matches any character but EOL (end of line), equivalent to `[^\r\n]`.                                                                                         |
 | %%       | Represents the literal character '%'.                                                                                                                         |
 | %magic   | Represents the [[Magic Character]] as literal.                                                                                                                |
