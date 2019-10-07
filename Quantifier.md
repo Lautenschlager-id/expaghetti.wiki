@@ -15,8 +15,8 @@ The lazy operator `?` changes the behavior of the quantifiers and operators `*` 
 - **<.+>** @ `<testing> this out>` → Matches `<testing> this out>`.
 - **<.+?>** @ `<testing> this out>` → Matches `<testing>`.
 
-### Atomic
-The atomic operator `+` changes the behavior of the quantifiers and operators `*` <sub>\*+</sub>, `+` <sub>++</sub>, and `?` <sub>?+</sub> which essentially behave to _backtrack_ until all possibilities get checked, to only match the first valid possibility and ignore all the others.
+### Possessive
+The possesive <sub>(atomic)</sub> operator `+` changes the behavior of the quantifiers and operators `*` <sub>\*+</sub>, `+` <sub>++</sub>, and `?` <sub>?+</sub> which essentially behave to _backtrack_ until all possibilities get checked, to only match the first valid possibility and ignore all the others.
 
 - **a+mo** @ `aaamo` → Matches `aaamo`.
 - **a+amo** @ `aaamo` → Doesn't match anything.
