@@ -8,6 +8,11 @@ The regex is built as a tree in the following format:
 		isBeginning = true, -- Whether it is from the string start (^) or end ($)
 		quantifier = false -- Can't be repeated by a quantifier
 	},
+	{ -- Boundary
+		type = "boundary", -- Boundary type
+		shouldBeBetweenWord = true, -- Whether it is a boundary in a word (%B) or between a word and a space (%b)
+		quantifier = false -- Can't be repeated by a quantifier
+	},
 	{ -- Set
 		type = "set", -- Set type
 		hasToNegateMatch = false, -- Whether it's a negated set
@@ -26,27 +31,22 @@ The regex is built as a tree in the following format:
 		quantifier = nil -- Optional quantifier
 	},
 	{ -- Group
-		type = "group", -- Group's object name
-		_behind = false, -- Whether the ground is a lookbehind
-		effect = "", -- The group effect, if there's any: ':' (non-capturing), '=' (positive lookahead), '!' (negative lookahead)
-		_index = 2, -- The number of characters in the group expression
+		type = "group", -- Group type
+		hasBehavior = true, -- Whether the group has a special behavior/parameter
+		disableCapture = false, -- Whether the capture should be disabled for this group
+		isAtomic = false, -- Whether the group is atomic
+		isLookahead = false, -- Whether the group is a lookahead
+		isLookbehind = false, -- Whether the group is a lookbehind
+		isNegative = false, -- Whether the group is a negative lookaround
+		name = "test", -- The name of the group
+		quantifier = nil, -- Optional quantifier
 		tree = { -- A tree
-			_index = 2, -- The number of objects in the tree
-			stack = {
-				[1] = '', -- Literal character of the expression
-				[2] = { ... }, -- An object, like sets or quantifiers.
-			}
+			_index = 1, -- The number of objects in the tree
+			[1] = { ... } -- An element
 		}
 	},
-	{ -- Quantifier
-		type = "quantifier", -- Quantifier's object name
-		_index = 1, -- The current index of the quantifer: 1 or 2
-		effect = '', -- If the quantifier is lazy, possessive or normal (greedy = nil)
-		[1] = nil, -- The minimum value of the quantifier, if set
-		[2] = nil -- The maximum value of the quantifier, if set
-	},
 	{ -- Alternate
-		type = "alternate", -- Alternate's object name
+		type = "alternate", -- Alternate type
 		trees = { -- A list of alternative trees
 			_index = 2, -- The number of alternatives
 			[1] = { ... }, -- Tree 1
@@ -54,12 +54,27 @@ The regex is built as a tree in the following format:
 		}
 	},
 	{ -- Position capture
-		type = "position_capture", -- Position Capture's object name
+		type = "position_capture", -- Position Capture type
+		quantifier = false -- Can't be repeated by a quantifier
 	},
 	{ -- Capture group by reference
-		type = "capture_reference", -- Capture Group's object name
-		value = 0 -- The number of the referenced group: from 0 to 9
+		type = "capture_reference", -- Capture Group type
+		index = 0, -- The index or name of the referenced group
+		quantifier = nil -- Optional quantifier
 	},
-	[1] = '' -- Literal character
+	{ -- Any character
+		type = "any", -- Any Character type
+		quantifier = nil -- Optional quantifier
+	},
+	{ -- Literal character
+		type = "literal", -- Literal type
+		value = 'c', -- Character
+		quantifier = { -- -- Optional quantifier
+			type = "quantifier", -- Quantifier type
+			min = 1, -- Minimum occurrences of the element
+			max = 2, -- Maximum occurrences of the element
+			mode = "lazy" -- The mode of the quantifier (nil | possessive | lazy)
+		}
+	}
 }
 ```
