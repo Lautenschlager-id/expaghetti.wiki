@@ -4,25 +4,26 @@ The regex is built as a tree in the following format:
 ```Lua
 { -- Tree
 	{ -- Anchor
-		type = "anchor", -- Anchor's object name
-		anchor = '' -- The anchor character: ^, $, %b or %B
+		type = "anchor", -- Anchor type
+		isBeginning = true, -- Whether it is from the string start (^) or end ($)
+		quantifier = false -- Can't be repeated by a quantifier
 	},
 	{ -- Set
-		type = "set", -- Set's object name
-		_hasValue = false, -- Whether the set is still empty
-		_negated = false, -- Whether it's a negated set
-		_rangeIndex = 1, -- The number of ranges in the set
-		_min = { -- The list of minimum values of the ranges
-			[1] = '', -- Minimum value of the first range
+		type = "set", -- Set type
+		hasToNegateMatch = false, -- Whether it's a negated set
+		rangeIndex = 4, -- The number of ranges (x-y) in the set
+		ranges = { -- The list of range values
+			[1] = 'x', -- The left value on the first range
+			[2] = 'y', -- The right value on the first range
+			[3] = 'w', -- The left value on the second range
+			[4] = 'z' -- The right value on the second range
 		},
-		_max = { -- The list of maximum values of the ranges
-			[1] = '', -- Maximum value of the first range
-		},
-		_setIndex = 1, -- The number of sets (character classes) in the set
-		_set = { -- The list of sets (character classes)
+		classIndex = 1, -- The number of character classes (Set) in the set
+		classes = { -- The list of character classes (Set)
 			[1] = ... -- The set that represents the first character class
 		},
-		[c] = true -- Literal character as index
+		[c] = true, -- Literal character as index,
+		quantifier = nil -- Optional quantifier
 	},
 	{ -- Group
 		type = "group", -- Group's object name
