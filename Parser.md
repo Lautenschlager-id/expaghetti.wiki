@@ -3,6 +3,7 @@ The regex is built as a tree in the following format:
 
 ```Lua
 { -- Tree
+	_index = 9, -- The number of elements in the tree
 	{ -- Anchor
 		type = "anchor", -- Anchor type
 		isBeginning = true, -- Whether it is from the string start (^) or end ($)
@@ -41,7 +42,7 @@ The regex is built as a tree in the following format:
 		name = "test", -- The name of the group
 		quantifier = nil, -- Optional quantifier
 		tree = { -- A tree
-			_index = 1, -- The number of objects in the tree
+			_index = 1, -- The number of elements in the tree
 			[1] = { ... } -- An element
 		}
 	},
