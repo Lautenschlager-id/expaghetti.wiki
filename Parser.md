@@ -40,6 +40,7 @@ The regex is built as a tree in the following format:
 		isLookbehind = false, -- Whether the group is a lookbehind
 		isNegative = false, -- Whether the group is a negative lookaround
 		name = "test", -- The name of the group
+		index = 1, -- The group capture index
 		quantifier = nil, -- Optional quantifier
 		tree = { -- A tree
 			_index = 1, -- The number of elements in the tree
