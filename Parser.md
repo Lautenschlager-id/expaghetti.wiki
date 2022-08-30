@@ -57,6 +57,7 @@ The regex is built as a tree in the following format:
 	},
 	{ -- Position capture
 		type = "position_capture", -- Position Capture type
+		index = 1, -- The position capture index
 		quantifier = false -- Can't be repeated by a quantifier
 	},
 	{ -- Capture group by reference
