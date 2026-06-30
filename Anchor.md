@@ -1,9 +1,10 @@
 ## Anchor
 Anchors are non-capturing operators that work on the current location that the string is being read.
 
-| Anchor | Effect |
-| :-:    | -      |
-| ^      | Matches the beginning of the string, or of the line if the [[Flag]] `m` is being used.                                    |
-| $      | Matches the end of the string, or of the line if the [[Flag]] `m` is being used.                                          |
-| %b     | Matches a boundary between a word character and a non-word character. (Including the beginning and the end of the string) |
-| %B     | Matches a boundary between two word or two non-word characters. (Including the beginning and the end of the string)       |
+| Anchor     | Effect |
+| :-:        | -      |
+| `^`        | Matches the beginning of the string, or of the line if the [[Flag]] `m` is being used. |
+| `$`        | Matches the end of the string, or of the line if the [[Flag]] `m` is being used. |
+| `%bxy`     | **Balanced Match** — matches a balanced sequence starting with `x` and ending with `y`, correctly accounting for nested occurrences. (e.g. `%b()` matches `(a(b)c)`) |
+| `%f[set]`  | **Frontier (Boundary)** — a zero-width assertion that matches at a position where the previous character does **not** belong to `set` and the current character **does** (or vice-versa). Generalizes regex `\b` to any character set. `%f[%w]` is equivalent to `\b`. |
+| `%F[set]`  | **Non-Frontier** — the complement of `%f[set]`. Matches at a position where both sides belong to the same membership relative to `set` (both inside or both outside). Generalizes regex `\B`. |
