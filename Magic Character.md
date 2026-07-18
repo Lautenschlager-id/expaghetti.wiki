@@ -15,7 +15,7 @@ Magic characters have a special behavior unless specified that they need to be l
 | {         | Opens a [[Quantifier]].                                                                                                                                       |
 | }         | Closes a [[Quantifier]].                                                                                                                                      |
 | ,         | Splits the arguments of a [[Quantifier]] and only is special inside [[Quantifier]]s.                                                                          |
-| *         | Matches zero or more occurrences of the preceding expression.                                                                                                 |
-| +         | Matches one or more occurrences of the preceding expression.                                                                                                  |
+| *         | Matches zero or more occurrences of the preceding expression. If set after `*`, `+`, or `?` its behavior is switched to **possessive** <sub>(@[[Quantifier]])</sub>. |
+| +         | Matches one or more occurrences of the preceding expression. If set after `*`, `+`, or `?` its behavior is switched to **possessive** <sub>(@[[Quantifier]])</sub>. |
 | ?         | Matches zero or one occurrences of the preceding expression. If set after `*`, `+`, or `?` its behavior is switched to **lazy** <sub>(@[[Quantifier]])</sub>. |
 | \|        | Splits/transforms the whole expression into alternatives <sub>(@[[Alternate]])</sub>, where only one needs to match.                                          |

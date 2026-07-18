@@ -11,7 +11,7 @@
 	- [Possessive](Quantifier#possessive) <sub>x++</sub>
 - [[Set]] <sub>[abc]</sub>
 	- [Range](Set#range) <sub>[a-c]</sub>
-- [[Flag]] <sub>u, i, m</sub>
+- [[Flag]] <sub>u, i, m, s, n</sub>
 
 ### Library
 - [[Function]]

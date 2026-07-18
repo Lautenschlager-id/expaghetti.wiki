@@ -17,3 +17,8 @@ By using an upper case class, the expected behavior will be exactly the opposite
 | .        | Matches any character but EOL (end of line), equivalent to `[^\r\n]`.                                                                                         |
 | %%       | Represents the literal character '%'.                                                                                                                         |
 | %magic   | Represents the [[Magic Character]] as literal.                                                                                                                |
+| %1 - %9  | [[Group#standard-groups\|Capture Reference]] — matches the exact string captured by the Nth group.                                                                            |
+| %k\<name\> | [[Group#named-groups\|Named Capture Reference]] — matches the exact string captured by the named group.                                                                    |
+| %bxy     | [[Anchor\|Balanced Match]] — matches a sequence starting with `x` and ending with `y`, allowing for nesting.                                                  |
+| %f[set]  | [[Anchor\|Frontier Boundary]] — zero-width assertion that matches when moving from a character not in the set to one in the set.                              |
+| %F[set]  | [[Anchor\|Non-Frontier Boundary]] — zero-width assertion that matches when both sides share the same set membership.                                          |
