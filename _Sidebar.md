@@ -1,7 +1,6 @@
 - [[Home]]
 
 ### Regular Expressions
-- [[Anchor]] <sub>^$</sub>
 - [[Alternate]] <sub>|</sub>
 - [[Anchor]] <sub>^$</sub>
 - [[Character Class]] <sub>%x</sub>
@@ -28,6 +27,6 @@
 	- [[split]]
 	- [[test]]
 	- [[uninstall]]
+- [[Matcher]]
 - [[Parser]]
 	- [Tree](Parser#tree)
-- [[Matcher]]

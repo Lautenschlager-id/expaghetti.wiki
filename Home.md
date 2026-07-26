@@ -31,6 +31,6 @@ Currently it's intended to run in <u>any</u> 5.x version of Lua without major di
 	- [[split]]
 	- [[test]]
 	- [[uninstall]]
+- [[Matcher]]
 - [[Parser]]
 	- [Tree](Parser#tree)
-- [[Matcher]]
