@@ -1,6 +1,4 @@
-<p align="center"><img src="https://i.imgur.com/Pc4Rzwe.png" height="300" /></p>
-
-![/!\\](https://i.imgur.com/HQ188PK.png) **The library is under heavy development.** ![/!\\](https://i.imgur.com/HQ188PK.png)
+<p align="center"><img height="300" alt="image" src="https://github.com/user-attachments/assets/2ed8e2f3-fb6e-4be7-8da6-87c6858e641a" /></p>
 
 **Expaghetti** is a regular expression & pattern - that explains the name - library written in pure Lua!
 
