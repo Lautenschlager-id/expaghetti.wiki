@@ -9,15 +9,21 @@ The `MatchState` object is the single source of truth during execution. It holds
 ```Lua
 MatchState = {
 	flags = {},                 -- Engine modifier flags (i, m, s, etc.)
-	targetStringChars = {},     -- The target string. When not using Unicode, byte comparisons are performed dynamically instead of table splitting.
+	getTargetCharacter = fn,    -- Function to get the target character. byte for ASCII, table indexing for UTF-8.
 	targetStringLength = 0,     -- Length of target string
 	stringIndex = 0,            -- Current execution pointer
 	initialStringIndex = 0,     -- Starting index of the current execution frame
-	metaData = {                -- Mutable state shared across execution branches
+	rootTree = {},              -- The AST root
+	parsedMetadata = {},        -- AST parsing metadata
+	metadata = {                -- Mutable state shared across execution branches
 		captureStarts = {},
 		captureEnds = {},
+		captureCounts = {},
 		positionCaptures = {},
 		outerTreeReference = {},
+		rootTree = {},
+		parsedMetadata = {},
+		groupNames = {},
 		recursionDepth = 0,
 		backtrackSteps = 0,
 		maxRecursionDepth = X,

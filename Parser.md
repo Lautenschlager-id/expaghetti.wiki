@@ -57,7 +57,7 @@ The regex is built as a tree in the following format:
 	},
 	{ -- Alternate
 		type = "alternate", -- Alternate type
-		trees = { -- A list of alternative trees
+		branches = { -- A list of alternative branches
 			_index = 2, -- The number of alternatives
 			[1] = { ... }, -- Tree 1
 			[2] = { ... } -- Tree 2
@@ -114,12 +114,13 @@ ParserState = {
 	patternChars = {},          -- Split expression characters (or strings for UTF-8)
 	patternLength = 0,          -- Length of pattern characters
 	initialGroupIndex = 0,      -- Starting group index for branching
-	metaData = {                -- Shared parsing metadata
+	metadata = {                -- Shared parsing metadata
 		groupNames = {},
+		namedReferences = {},
+		namedReferenceIndex = 0,
 		groupIndex = 0,
 		positionCaptureIndex = 0,
-		groupTreesByIndex = {},
-		groupTreesByName = {},
+		groupTrees = {},
 	}
 }
 ```

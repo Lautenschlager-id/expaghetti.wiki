@@ -19,11 +19,11 @@ Currently it's intended to run in <u>any</u> 5.x version of Lua without major di
 	- [Range](Set#range) <sub>[a-c]</sub>
 - [[Flag]] <sub>u, i, m, s, n</sub>
 
-## 
-- [[Function]]
+## Architecture & API
+- [[API]]
+	- [String Library](API#string-library-extension)
+	- [Config Table](API#config-table)
+	- [Pattern Object](API#pattern-object)
 - [[Parser]]
 	- [Tree](Parser#tree)
 - [[Matcher]]
-- [[Util]]
-- [[Handlers]]
-- [[Helpers]]

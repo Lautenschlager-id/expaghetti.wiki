@@ -14,10 +14,19 @@
 - [[Flag]] <sub>u, i, m, s, n</sub>
 
 ### Library
-- [[Function]]
+- [[API]]
+	- [[compile]]
+	- [[test]]
+	- [[match]]
+	- [[matchAll]]
+	- [[gmatch]]
+	- [[find]]
+	- [[replace]]
+	- [[gsub]]
+	- [[split]]
+	- [[custom]]
+	- [[install]]
+	- [[uninstall]]
 - [[Parser]]
 	- [Tree](Parser#tree)
 - [[Matcher]]
-- [[Util]]
-- [[Handlers]]
-- [[Helpers]]
