@@ -5,9 +5,10 @@
 Currently it's intended to run in <u>any</u> 5.x version of Lua without major differences.
 
 ## Regular Expressions
-- [[Anchor]] <sub>^$</sub>
 - [[Alternate]] <sub>|</sub>
+- [[Anchor]] <sub>^$</sub>
 - [[Character Class]] <sub>%x</sub>
+- [[Flag]] <sub>i, m, n, s, u</sub>
 - [[Group]] <sub>(abc)</sub>
 - [[Magic Character]] <sub>^.+</sub>
 - [[Quantifier]] <sub>x{1,2}</sub>
@@ -15,21 +16,20 @@ Currently it's intended to run in <u>any</u> 5.x version of Lua without major di
 	- [Possessive](Quantifier#possessive) <sub>x++</sub>
 - [[Set]] <sub>[abc]</sub>
 	- [Range](Set#range) <sub>[a-c]</sub>
-- [[Flag]] <sub>u, i, m, s, n</sub>
 
 ## Architecture & API
 - [[API]]
 	- [[compile]]
-	- [[test]]
+	- [[custom]]
+	- [[find]]
+	- [[gmatch]]
+	- [[gsub]]
+	- [[install]]
 	- [[match]]
 	- [[matchAll]]
-	- [[gmatch]]
-	- [[find]]
 	- [[replace]]
-	- [[gsub]]
 	- [[split]]
-	- [[custom]]
-	- [[install]]
+	- [[test]]
 	- [[uninstall]]
 - [[Parser]]
 	- [Tree](Parser#tree)
