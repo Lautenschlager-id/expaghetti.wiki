@@ -1,5 +1,5 @@
 ## Anchor
-Anchors are non-capturing operators that work on the current location that the string is being read.
+Anchors are zero-width assertions that match specific positions within the string, rather than consuming characters.
 
 | Anchor     | Effect |
 | :-:        | -      |

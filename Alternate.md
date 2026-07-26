@@ -1,6 +1,6 @@
 ## Alternate
-Alternates will match one of the alternatives set in the expression. Works like a boolean OR operator.<br>
-Use them inside groups to limit their ranges. They will transform the whole expression into alternatives, it's not char-by-char.
+Alternation acts as a boolean OR operator, matching any one of the specified branches.<br>
+When used inside a group, alternation is isolated to that group's scope. Otherwise, it divides the entire expression into separate branches.
 
 They will behave with backtracking when more than one alternative gets matched. To avoid this behavior, an [Atomic group](Group#atomic) has to be used.
 

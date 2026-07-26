@@ -1,5 +1,5 @@
 ## Magic Character
-Magic characters have a special behavior unless specified that they need to be literal characters.
+Magic characters carry special structural meaning within an expression, unless escaped to behave as literals.
 
 | Character | Effect                                                                                                                                                        |
 | :-:       | -                                                                                                                                                             |

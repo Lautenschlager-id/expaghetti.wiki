@@ -3,7 +3,7 @@ Flags change the behavior of the regex in specific situations.
 
 | Flag     | Behavior                                                                                                        |
 | :-:      | -                                                                                                               |
-| i        | Enables the _insensitive case mode_ that ignores both lower and upper cases during the regex match.             |
+| i        | Enables case-insensitive mode, treating upper and lower case letters identically during the match.              |
 | m        | Enables the _multiline mode_ that treats each line as a different string. ([[Anchor]]s' behavior gets modified) |
 | s        | Enables the _dot-all mode_ (single-line mode). The wildcard `.` will match any character, including newlines.   |
 | n        | Enables the _no auto-capture mode_. Standard capturing groups `(...)` will behave as non-capturing groups `(?:...)`. Named groups will still capture. |
