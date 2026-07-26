@@ -19,9 +19,18 @@ Currently it's intended to run in <u>any</u> 5.x version of Lua without major di
 
 ## Architecture & API
 - [[API]]
-	- [String Library](API#string-library-extension)
-	- [Config Table](API#config-table)
-	- [Pattern Object](API#pattern-object)
+	- [[compile]]
+	- [[test]]
+	- [[match]]
+	- [[matchAll]]
+	- [[gmatch]]
+	- [[find]]
+	- [[replace]]
+	- [[gsub]]
+	- [[split]]
+	- [[custom]]
+	- [[install]]
+	- [[uninstall]]
 - [[Parser]]
 	- [Tree](Parser#tree)
 - [[Matcher]]
