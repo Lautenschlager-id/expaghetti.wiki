@@ -8,14 +8,24 @@ Modifiers allow you to apply [[Flag]]s to specific subsections of an expression 
 
 ### Examples
 ```lua
--- Inline Flag Toggle
+-- Inline Flag Toggle (enable)
 -- Enables case-insensitivity only after the toggle.
 local match = Expaghetti.test("abc(?i)def", "abcDEF")
 print(match) -- true
 
--- Scoped Modifiers
+-- Inline Flag Toggle (disable)
+-- Disables case-insensitivity after the toggle, even though the global flag is 'i'.
+local match = Expaghetti.test("abc(?-i)def", "ABCdef", "i")
+print(match) -- true
+
+-- Scoped Modifier (enable)
 -- Enables case-insensitivity strictly for the 'abc' sequence.
 local match = Expaghetti.test("(?i:abc)def", "ABCdef")
+print(match) -- true
+
+-- Scoped Modifier (disable)
+-- Disables case-insensitivity strictly for the 'def' sequence, even with the global 'i' flag.
+local match = Expaghetti.test("abc(?-i:def)", "ABCdef", "i")
 print(match) -- true
 
 -- Fails because 'def' is outside the scope of the 'i' flag.
