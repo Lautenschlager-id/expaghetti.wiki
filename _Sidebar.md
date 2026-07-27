@@ -8,6 +8,7 @@
 - [[Group]]
 	- [[Standard|Group - Standard]]
 	- [[Named|Group - Named]]
+	- [[Lookaround|Group - Lookaround]]
 	- [[Advanced|Group - Advanced]]
 	- [[Recursive|Group - Recursive]]
 	- [[Modifier|Group - Modifier]]
@@ -16,7 +17,7 @@
 	- [Lazy](Quantifier#lazy-quantifiers) <sub>x+?</sub>
 	- [Possessive](Quantifier#possessive-quantifiers) <sub>x++</sub>
 - [[Set]] <sub>[abc]</sub>
-	- [Range](Set#range) <sub>[a-c]</sub>
+	- [Range](Set#ranges) <sub>[a-c]</sub>
 
 ### Library
 - [[API]]
