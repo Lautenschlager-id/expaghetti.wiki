@@ -95,7 +95,7 @@ local match = Expaghetti.test("([a-z])%1", "wood")
 print(match) -- true (matches 'oo')
 
 -- %k<name>: Named capture reference
-local match = Expaghetti.test("(?<quote>['\"]).-%k<quote>", "\"hello\"")
+local match = Expaghetti.test("(?<quote>['\"]).*?%k<quote>", "\"hello\"")
 print(match) -- true
 
 -- %bxy: Balanced match
