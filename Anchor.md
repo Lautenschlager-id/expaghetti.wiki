@@ -11,10 +11,19 @@ Anchors are zero-width assertions that match specific positions within the strin
 ### Examples
 ```lua
 -- Start anchor ensures the match only happens at the very beginning
-local match = Expaghetti.test("^hello", "well hello there")
-print(match) -- false
+local match = Expaghetti.test("^hello", "hello there")
+print(match) -- true
+
+-- End anchor ensures the match only happens at the very end
+local match = Expaghetti.test("there$", "hello there")
+print(match) -- true
 
 -- Frontier boundary ensures we match the whole word 'cat', not 'category'
-local match = Expaghetti.match("%f[%w]cat%f[%W]", "category")
-print(match) -- nil
+local match = Expaghetti.match("%f[%w]cat%f[%W]", "I love my cat")
+print(match.value) -- "cat"
+
+-- Non-Frontier boundary matches inside a sequence (e.g. finding 'cat' inside another word)
+-- In "category", 'cat' is at the start (a boundary), but is followed by 'e' (not a boundary).
+local match = Expaghetti.match("%f[%w]cat%F[%W]", "category")
+print(match.value) -- "cat"
 ```
