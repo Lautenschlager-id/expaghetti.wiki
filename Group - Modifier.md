@@ -1,8 +1,10 @@
 ## Modifier Groups
 Modifiers allow you to apply [[Flag]]s to specific subsections of an expression without affecting the global execution scope.
 
-- **\(?i-m\)** → **Inline flag toggles.** Enables or disables flags from this point onward in the current group scope. You can combine enable and disable operations (e.g. `(?i-s)` enables `i` and disables `s`).
-- **\(?i-m:abc\)** → **Scoped modifiers.** Enables or disables flags *only* for the contents of the group `abc`. It behaves identically to a non-capturing group `(?:abc)` but temporarily overrides the execution flags.
+| Syntax | Description |
+| :-: | - |
+| `(?i-m)` | **Inline flag toggles.** Enables or disables flags from this point onward in the current group scope. You can combine enable and disable operations (e.g. `(?i-s)` enables `i` and disables `s`). |
+| `(?i-m:abc)` | **Scoped modifiers.** Enables or disables flags *only* for the contents of the group `abc`. It behaves identically to a non-capturing group `(?:abc)` but temporarily overrides the execution flags. |
 
 ### Examples
 ```lua

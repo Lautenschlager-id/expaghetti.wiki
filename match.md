@@ -16,7 +16,7 @@ local match, err = pattern:match(targetString, startPosition)
 - **`startPosition`** (`integer|nil`): The 1-based index at which to begin searching. Defaults to 1.
 
 ### Returns
-- **`match`** (`Match|nil`): The first match found, or `nil` if no match is found or an error occurs. The `Match` object generally contains data like `.value`, `.start`, `.end`, and `.captures` (array of captured strings).
+- **`match`** (`Match|nil`): The first match found, or `nil` if no match is found or an error occurs. See [[Match Object]] for the full schema.
 - **`errorMessage`** (`string|nil`): The compilation or matching error message if an error occurred.
 
 ### Example
@@ -24,6 +24,6 @@ local match, err = pattern:match(targetString, startPosition)
 local match = Expaghetti.match("user(%d+)", "Hello user123")
 if match then
 	print("Found:", match.value) -- "user123"
-	print("Captured Number:", match.captures[1]) -- "123"
+	print("Captured Number:", match.captures[1].value) -- "123"
 end
 ```

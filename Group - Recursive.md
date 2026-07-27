@@ -1,9 +1,11 @@
 ## Recursive Groups
 Expaghetti implements PCRE-style recursion, allowing you to parse deeply nested structures, such as parentheses or balanced expressions, by executing the logic of a group from within itself.
 
-- **\(?R\)** or **\(?0\)** → **Whole-pattern recursion.** Recursively evaluates the entire regular expression from the beginning.
-- **\(?n\)** → **Numbered recursive group.** Recursively evaluates the logic of the Nth capturing group (where N >= 1).
-- **\(?&name\)** → **Named recursive group.** Recursively evaluates the logic of the named capturing group.
+| Syntax | Description |
+| :-: | - |
+| `(?R)` or `(?0)` | **Whole-pattern recursion.** Recursively evaluates the entire regular expression from the beginning. |
+| `(?n)` | **Numbered recursive group.** Recursively evaluates the logic of the Nth capturing group (where N >= 1). |
+| `(?&name)` | **Named recursive group.** Recursively evaluates the logic of the named capturing group. |
 
 > [!WARNING]
 > Recursive groups are strictly evaluated to match nested structures. They do **not** capture values themselves on subsequent iterations. They simply execute the parsing tree defined at their target.

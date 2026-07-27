@@ -4,8 +4,10 @@ When used inside a group, alternation is isolated to that group's scope. Otherwi
 
 They will behave with backtracking when more than one alternative gets matched. To avoid this behavior, an [Atomic group](Group#atomic) has to be used.
 
-- **(a|b|c)** → Matches `a`, `b`, or `c`.
-- **h(i|ey|)** → Matches `hi`, `hey`, and `h`
+| Syntax | Description |
+| :-: | - |
+| `(a\|b\|c)` | Matches `a`, `b`, or `c`. |
+| `h(i\|ey\|)` | Matches `hi`, `hey`, or `h` (an empty branch matches nothing). |
 
 ### Examples
 ```lua
@@ -15,5 +17,5 @@ print(match.value) -- "dog"
 
 -- Using alternation inside a group to isolate scope
 local match = Expaghetti.match("I love (apples|oranges)", "I love oranges")
-print(match.captures[1]) -- "oranges"
+print(match.captures[1].value) -- "oranges"
 ```

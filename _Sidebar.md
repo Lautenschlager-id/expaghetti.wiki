@@ -32,6 +32,7 @@
 	- [[split]]
 	- [[test]]
 	- [[uninstall]]
+- [[Match Object]]
 - [[Matcher]]
 - [[Parser]]
 	- [Tree](Parser#tree)
