@@ -19,7 +19,7 @@ Magic characters carry special structural meaning within a regular expression. S
 | `]` | Closes a [[Set]]. |
 | `{` | Opens an explicit [[Quantifier]]. |
 | `}` | Closes an explicit [[Quantifier]]. |
-| `\|` | Separates alternatives, where only one branch needs to match. <sub>(@[[Alternate]])</sub> Inside a branch-reset group (`(?\|...)`), forms part of the group behavior syntax. |
+| `\|` | Separates branches <sub>(@[[Alternate]])</sub>, where only one branch needs to match. If inside a branch-reset group (`(?\|...)`), forms part of the group behavior syntax. |
 | `:` | Behaves as a literal character unless used within a special group, where it denotes a non-capturing group (`(?:...)`) or separates scoped flags from the group body (`(?i:...)`). |
 | `!` | Behaves as a literal character unless used within a special group, where it denotes a negative lookahead (`(?!...)`) or negative lookbehind (`(?<!...)`). |
 | `=` | Behaves as a literal character unless used within a special group, where it denotes a positive lookahead (`(?=...)`) or positive lookbehind (`(?<=...)`). |
