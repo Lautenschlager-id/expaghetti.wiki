@@ -14,7 +14,7 @@ local pattern = Expaghetti.compile(regex, flags)
 
 ### Returns
 - **`pattern`** (`Pattern|nil`): The compiled pattern instance on success.
-- **`errorMessage`** (`string|nil`): An error message if compilation fails (e.g. due to syntax errors).
+- **`errorMessage`** (`nil|string`): An error message if compilation fails (e.g. due to syntax errors).
 
 ### Example
 ```lua

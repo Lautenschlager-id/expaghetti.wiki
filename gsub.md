@@ -24,6 +24,18 @@ local result, countOrErr = pattern:gsub(targetString, replacement, limit, startP
 ### Example
 ```lua
 local str = "user1 and user2"
-local result = Expaghetti.gsub("user(%d+)", str, "admin%1")
-print(result) -- admin1 and admin2
+local result, count = Expaghetti.gsub("user(%d+)", str, "admin%1")
+print(result) --> admin1 and admin2
+print(count)  --> 2
+
+local result, count = Expaghetti.gsub("user(%d+)", str, { "1" = "_one", "2" = "_two" })
+print(result) --> admin_one and user_two
+print(count)  --> 2
+
+local result, count = Expaghetti.gsub("[aeiou]", str, function(match)
+    if match.value == 'u' then return nil end
+    return '?'
+end, nil, 2)
+print(result) --> us?r1 ?nd user2
+print(count)  --> 2
 ```
