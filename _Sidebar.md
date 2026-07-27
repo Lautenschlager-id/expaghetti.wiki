@@ -13,8 +13,8 @@
 	- [[Modifier|Group - Modifier]]
 - [[Magic Character]] <sub>^.+</sub>
 - [[Quantifier]] <sub>x{1,2}</sub>
-	- [Lazy](Quantifier#lazy) <sub>x+?</sub>
-	- [Possessive](Quantifier#possessive) <sub>x++</sub>
+	- [Lazy](Quantifier#lazy-quantifiers) <sub>x+?</sub>
+	- [Possessive](Quantifier#possessive-quantifiers) <sub>x++</sub>
 - [[Set]] <sub>[abc]</sub>
 	- [Range](Set#range) <sub>[a-c]</sub>
 

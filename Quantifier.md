@@ -82,6 +82,10 @@ print(match.value) -- "<first>"
 local match = Expaghetti.match("a{2,5}?", "aaaaaa")
 print(match.value) -- "aa"
 
+-- Lazy zero-or-one
+local match = Expaghetti.match("ba??a", "baa")
+print(match.value) -- "ba"
+
 -- Possessive quantifier succeeds
 local match = Expaghetti.test("a+mo", "aaamo")
 print(match) -- true
@@ -94,4 +98,9 @@ print(match) -- false
 local match = Expaghetti.test("a{2,4}+aa", "aaaa")
 print(match) -- false
 -- {2,4}+ consumes all four 'a' characters and refuses to backtrack.
+
+-- Lazy zero-or-one
+local match = Expaghetti.match("colou??r", "colour")
+print(match.value) -- "color"
+-- 'u??' prefers zero occurrences, so it matches "color" instead of "colour".
 ```
