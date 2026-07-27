@@ -4,22 +4,22 @@ Magic characters carry special structural meaning within a regular expression. S
 
 | Character | Meaning |
 | :-: | - |
-| `$` | Matches the end of the string. |
 | `%` | Escapes magic characters to behave as literal characters or introduces [[Character Class]]es. |
+| `$` | Matches the end of the string. |
+| `^` | Matches the beginning of the string. Immediately after `[`, negates the entire [[Set]]. |
 | `(` | Opens a [[Group]]. |
 | `)` | Closes a [[Group]]. |
-| `*` | Matches zero or more occurrences of the preceding expression. When placed after another quantifier (`*`, `+`, `?`, or `{...}`), it makes that quantifier **possessive**. <sub>(@[[Quantifier]])</sub> |
 | `+` | Matches one or more occurrences of the preceding expression. When placed after another quantifier (`*`, `+`, `?`, or `{...}`), it makes that quantifier **possessive**. <sub>(@[[Quantifier]])</sub> |
+| `*` | Matches zero or more occurrences of the preceding expression. When placed after another quantifier (`*`, `+`, `?`, or `{...}`), it makes that quantifier **possessive**. <sub>(@[[Quantifier]])</sub> |
+| `?` | **Context-dependent:**<br>• Matches zero or one occurrence of the preceding expression.<br>• When placed after a quantifier, makes it **lazy**. <sub>(@[[Quantifier]])</sub><br>• Immediately after `(`, introduces a special [[Group]] behavior (such as non-capturing groups, lookarounds, recursion, comments, named groups, and scoped flags). |
 | `,` | Separates the minimum and maximum values inside a [[Quantifier]]. |
 | `-` | Delimits a range inside a [[Set]]. Within scoped flag declarations (`(?i-ms:...)`), separates enabled and disabled flags. Otherwise behaves as a literal character. |
 | `.` | Matches any character except EOL (end of line). |
-| `?` | **Context-dependent:**<br>• Matches zero or one occurrence of the preceding expression.<br>• When placed after a quantifier, makes it **lazy**. <sub>(@[[Quantifier]])</sub><br>• Immediately after `(`, introduces a special [[Group]] behavior (such as non-capturing groups, lookarounds, recursion, comments, named groups, and scoped flags). |
 | `[` | Opens a [[Set]]. |
 | `]` | Closes a [[Set]]. |
-| `^` | Matches the beginning of the string. Immediately after `[`, negates the entire [[Set]]. |
 | `{` | Opens an explicit [[Quantifier]]. |
-| `\|` | Separates alternatives, where only one branch needs to match. <sub>(@[[Alternate]])</sub> Inside a branch-reset group (`(?|...)`), forms part of the group behavior syntax. |
 | `}` | Closes an explicit [[Quantifier]]. |
+| `\|` | Separates alternatives, where only one branch needs to match. <sub>(@[[Alternate]])</sub> Inside a branch-reset group (`(?\|...)`), forms part of the group behavior syntax. |
 | `:` | Behaves as a literal character unless used within a special group, where it denotes a non-capturing group (`(?:...)`) or separates scoped flags from the group body (`(?i:...)`). |
 | `!` | Behaves as a literal character unless used within a special group, where it denotes a negative lookahead (`(?!...)`) or negative lookbehind (`(?<!...)`). |
 | `=` | Behaves as a literal character unless used within a special group, where it denotes a positive lookahead (`(?=...)`) or positive lookbehind (`(?<=...)`). |
