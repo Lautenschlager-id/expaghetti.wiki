@@ -16,7 +16,7 @@ local slices, err = pattern:split(targetString, startPosition)
 
 ### Returns
 - **`slices`** (`string[]|nil`): An array containing the resulting substrings split by the delimiter.
-- **`errorMessage`** (`string|nil`): The matching or compilation error message, if an error occurred.
+- **`errorMessage`** (`nil|string`): The matching or compilation error message, if an error occurred.
 
 ### Example
 ```lua

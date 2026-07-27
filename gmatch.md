@@ -17,7 +17,7 @@ local iterator, err = pattern:gmatch(targetString, startPosition)
 
 ### Returns
 - **`iterator`** (`function|nil`): An iterator function that yields `Match` objects.
-- **`errorMessage`** (`string|nil`): The compilation or matching error message if an error occurred.
+- **`errorMessage`** (`nil|string`): The compilation or matching error message if an error occurred.
 
 ### Example
 ```lua

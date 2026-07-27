@@ -17,7 +17,7 @@ local match, err = pattern:match(targetString, startPosition)
 
 ### Returns
 - **`match`** (`Match|nil`): The first match found, or `nil` if no match is found or an error occurs. See [[Match Object]] for the full schema.
-- **`errorMessage`** (`string|nil`): The compilation or matching error message if an error occurred.
+- **`errorMessage`** (`nil|string`): The compilation or matching error message if an error occurred.
 
 ### Example
 ```lua

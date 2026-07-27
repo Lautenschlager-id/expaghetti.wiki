@@ -17,7 +17,7 @@ local matches, err = pattern:matchAll(targetString, startPosition)
 
 ### Returns
 - **`matches`** (`Match[]|nil`): An array of `Match` objects for all occurrences found.
-- **`errorMessage`** (`string|nil`): The compilation or matching error message if an error occurred.
+- **`errorMessage`** (`nil|string`): The compilation or matching error message if an error occurred.
 
 ### Example
 ```lua

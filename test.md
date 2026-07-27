@@ -17,7 +17,7 @@ local matched, err = pattern:test(targetString, startPosition)
 
 ### Returns
 - **`matched`** (`boolean|nil`): `true` if a match was found, `false` otherwise. Can be `nil` if an error occurs.
-- **`errorMessage`** (`string|nil`): The compilation or matching error message if an error occurred.
+- **`errorMessage`** (`nil|string`): The compilation or matching error message if an error occurred.
 
 ### Example
 ```lua
