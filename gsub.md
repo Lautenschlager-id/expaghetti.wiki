@@ -12,7 +12,10 @@ local result, countOrErr = pattern:gsub(targetString, replacement, limit, startP
 ### Parameters
 - **`pattern`** (`string|Pattern`): The regular expression string or a compiled `Pattern` to search for.
 - **`targetString`** (`string`): The string to search.
-- **`replacement`** (`string|function|table`): The replacement specification (string with `%1` backreferences, callback function, or lookup table).
+- **`replacement`** (`string|function|table`): The replacement specification:
+  - **`string`**: Replaces the match with this string. Supports backreferences (e.g. `%1`).
+  - **`function`**: Invoked with the match object or captured groups; its return value replaces the match.
+  - **`table`**: A lookup table using the first captured group (or entire match) as a key.
 - **`flags`** (`string|RegexFlag[]|nil`): Optional regular expression flags (only used if `pattern` is a string).
 - **`limit`** (`integer|nil`): The maximum number of replacements to perform. If `nil`, all occurrences are replaced.
 - **`startPosition`** (`integer|nil`): The 1-based index at which to begin searching. Defaults to 1.
