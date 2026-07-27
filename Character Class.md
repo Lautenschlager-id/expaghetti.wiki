@@ -13,7 +13,7 @@ By using an upper case class, the expected behavior will be exactly the opposite
 | `%s`       | Matches any whitespace character, equivalent to `[\f\n\r\t ]`.                                                                                                |
 | `%u`       | Matches upper case letters, equivalent to `[A-Z]`.                                                                                                            |
 | `%w`       | Matches any alphanumeric character, equivalent to `[a-zA-Z0-9_]` or `[%a%d_]`.                                                                                |
-| .        | Matches any character but EOL (end of line), equivalent to `[^\r\n]`.                                                                                         |
+| `.`        | Matches any character but EOL (end of line), equivalent to `[^\r\n]`.                                                                                         |
 | `%%`       | Represents the literal character '%'.                                                                                                                         |
 | `%magic`   | Represents the [[Magic Character]] as literal.                                                                                                                |
 | `%1` - `%9`  | [Capture Reference](Group#standard-groups) — matches the exact string captured by the Nth group.                                                                            |
