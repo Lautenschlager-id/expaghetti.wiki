@@ -25,6 +25,19 @@ local result, countOrErr = pattern:replace(targetString, replacement, startPosit
 
 ### Example
 ```lua
-local result = Expaghetti.replace("user(%d+)", "Hello user123", "Admin-%1")
-print(result) -- Hello Admin-123
+local str = "user1 and user2"
+local result, count = Expaghetti.replace("user(%d+)", str, "admin%1")
+print(result) --> admin1 and user2
+print(count)  --> 1
+
+local result, count = Expaghetti.replace("user(%d+)", str, { "1" = "_one", "2" = "_two" })
+print(result) --> admin_one and user2
+print(count)  --> 1
+
+local result, count = Expaghetti.replace("[aeiou]", str, function(match)
+    if match.value == 'u' then return nil end
+    return '?'
+end, nil, 2)
+print(result) --> us?r1 and user2
+print(count)  --> 1
 ```
