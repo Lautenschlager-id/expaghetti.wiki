@@ -19,11 +19,23 @@ matcher/parser flag when the whole expression should be interpreted as UTF-8.
 
 ### Examples
 ```lua
--- Global flag for case insensitivity
-local pattern = Expaghetti.compile("hello", "i")
-print(pattern:test("HELLO")) -- true
+-- 'i' flag: Case insensitivity
+local isMatch = Expaghetti.test("hello", "HELLO", "i")
+print(isMatch) -- true
 
--- Multiline flag alters ^ and $ to match line breaks
-local pattern = Expaghetti.compile("^world$", "m")
-print(pattern:test("hello\nworld\ntoday")) -- true
+-- 'm' flag: Multiline alters ^ and $ to match line breaks
+local isMatch = Expaghetti.test("^world$", "hello\nworld\ntoday", "m")
+print(isMatch) -- true
+
+-- 's' flag: Dot-all allows the '.' wildcard to match newlines
+local isMatch = Expaghetti.test("hello.world", "hello\nworld", "s")
+print(isMatch) -- true
+
+-- 'n' flag: No auto-capture turns standard groups (...) into non-capturing groups
+local match = Expaghetti.match("(apple)", "apple", "n")
+print(#match.captures) -- 0
+
+-- 'u' flag: UTF-8 mode evaluates multi-byte characters correctly
+local match = Expaghetti.match(".", "🚀", "u")
+print(match.value) -- "🚀" (Without 'u', it would only match the first byte)
 ```
