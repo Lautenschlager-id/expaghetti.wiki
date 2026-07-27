@@ -13,7 +13,7 @@ Expaghetti implements PCRE-style recursion, allowing you to parse deeply nested 
 ### Examples
 ```lua
 -- Whole-pattern recursion to match perfectly nested parentheses
-local pattern = [[^%((?:[^()]+|(?R))*%)$]]
+local pattern = [[%((?:[^()]+|(?R))*%)]]
 print(Expaghetti.test(pattern, "(a(b)c)")) -- true
 print(Expaghetti.test(pattern, "(a(bc)")) -- false (imbalanced)
 
@@ -21,5 +21,5 @@ print(Expaghetti.test(pattern, "(a(bc)")) -- false (imbalanced)
 -- e.g. xxAyy
 local pattern = [[(x(?1)?y|A)]]
 print(Expaghetti.test(pattern, "xxAyy")) -- true
-print(Expaghetti.test(pattern, "xAyy")) -- false
+print(Expaghetti.test(pattern, "xzy")) -- false
 ```

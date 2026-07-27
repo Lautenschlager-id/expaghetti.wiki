@@ -32,7 +32,7 @@ print(match.value) -- "apple"
 
 -- Negative lookahead
 local match = Expaghetti.match("%w+(?!,)", "apple banana")
-print(match.value) -- "banana"
+print(match.value) -- "apple"
 
 -- Positive lookbehind
 local match = Expaghetti.match("(?<=USD )%d+", "USD 100")
