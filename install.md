@@ -5,15 +5,14 @@ This function replaces the standard pattern-matching functions in Lua's `string`
 
 ### Extended Functions
 When `install` is called, the following `string` library functions are monkey-patched:
-- `string.find`
-- `string.match`
-- `string.gmatch`
-- `string.gsub`
-- `string.replace` *(New method injected)*
-- `string.split` *(New method injected)*
-
-### Preserving Originals
-If an expression cannot be successfully compiled or matched by Expaghetti, it will safely fallback to the original Lua `string` functions to ensure backward compatibility.
+- `string.test(targetString, pattern, flags, startPosition)`
+- `string.match(targetString, pattern, flags, startPosition)`
+- `string.matchAll(targetString, pattern, flags, startPosition)`
+- `string.gmatch(targetString, pattern, flags, startPosition)`
+- `string.find(targetString, pattern, flags, startPosition)`
+- `string.replace(targetString, pattern, replacement, flags, startPosition)`
+- `string.gsub(targetString, pattern, replacement, flags, limit, startPosition)`
+- `string.split(targetString, pattern, flags, startPosition)`
 
 ### Signatures
 ```lua
