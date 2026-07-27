@@ -4,7 +4,7 @@ Installs Expaghetti's string library extensions globally in the environment.
 This function replaces the standard pattern-matching functions in Lua's `string` library with Expaghetti-backed implementations.
 
 > [!WARNING]
-> `install()` permanently monkey-patches Lua's global `string` library until `Expaghetti:uninstall()` is called.
+> `install()` permanently monkey-patches Lua's global `string` library until [[Expaghetti:uninstall()|uninstall]] is called.
 >
 > The patched functions no longer follow Lua's native pattern-matching behavior. They use Expaghetti's regular expression engine, syntax, parameters, and return values instead. As a result, existing code that relies on Lua patterns or the original `string` API may behave differently after installation.
 >

@@ -1,7 +1,7 @@
 ## gsub
 
 Replaces occurrences of a pattern in a target string.
-Functions identically to `replace`, but performs replacements globally until no further matches are found, or until a specified limit is reached.
+Functions identically to [[replace]], but performs replacements globally until no further matches are found, or until a specified limit is reached.
 
 ### Signatures
 ```lua
