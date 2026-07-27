@@ -3,7 +3,7 @@ Flags change the behavior of the regex in specific situations.
 
 | Flag     | Behavior                                                                                                        |
 | :-:      | -                                                                                                               |
-| `i`        | Enables case-insensitive mode, treating upper and lower case letters identically during the match.              |
+| `i`        | Enables the _case-insensitive mode_, treating upper and lower case letters identically during the match.              |
 | `m`        | Enables the _multiline mode_ that treats each line as a different string. ([[Anchor]]s' behavior gets modified) |
 | `s`        | Enables the _dot-all mode_ (single-line mode). The wildcard `.` will match any character, including newlines.   |
 | `n`        | Enables the _no auto-capture mode_. Standard capturing groups `(...)` will behave as non-capturing groups `(?:...)`. Named groups will still capture. |
@@ -12,7 +12,7 @@ Flags change the behavior of the regex in specific situations.
 ### Inline and Scoped Flags
 Flags can also be toggled or scoped within the expression itself using modifier group syntax. The supported flags for toggling are `i`, `m`, `s`, and `n`.
 
-For full documentation and examples on how to apply flags inline, see [[Modifier|Group - Modifier]].
+For full documentation and examples on how to apply flags inline, see [[Group - Modifier]].
 
 The `u` flag is not supported as an inline or scoped modifier. Pass it as a
 matcher/parser flag when the whole expression should be interpreted as UTF-8.
