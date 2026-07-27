@@ -6,11 +6,11 @@
 - [[Character Class]] <sub>%x</sub>
 - [[Flag]] <sub>i, m, n, s, u</sub>
 - [[Group]]
-	- [[Group - Standard|Standard]]
-	- [[Group - Named|Named]]
-	- [[Group - Advanced|Advanced]]
-	- [[Group - Recursive|Recursive]]
-	- [[Group - Modifier|Modifier]]
+	- [[Standard|Group - Standard]]
+	- [[Named|Group - Named]]
+	- [[Advanced|Group - Advanced]]
+	- [[Recursive|Group - Recursive]]
+	- [[Modifier|Group - Modifier]]
 - [[Magic Character]] <sub>^.+</sub>
 - [[Quantifier]] <sub>x{1,2}</sub>
 	- [Lazy](Quantifier#lazy) <sub>x+?</sub>
