@@ -6,8 +6,7 @@ The regex is built as a tree in the following format:
 	_index = 9, -- The number of elements in the tree
 	{ -- Anchor
 		type = "anchor", -- Anchor type
-		isBeginning = true, -- Whether it is from the string start (^) or end ($)
-		quantifier = false -- Can't be repeated by a quantifier
+		isStart = true, -- Whether it is from the string start (^) or end ($)
 	},
 	{ -- Boundary
 		type = "boundary", -- Boundary type
@@ -28,7 +27,9 @@ The regex is built as a tree in the following format:
 		classes = { -- The list of character classes (Set)
 			[1] = ... -- The set that represents the first character class
 		},
-		[c] = true, -- Literal character as index,
+		values = { -- The list of literal characters
+			[c] = true, -- Literal character as index,
+		}
 		quantifier = nil -- Optional quantifier
 	},
 	{ -- Group
@@ -105,22 +106,31 @@ The `ParserState` object holds the current state of parsing, managing the token 
 
 ```Lua
 ParserState = {
-	expr = "",                  -- Original expression
-	flags = {},                 -- Engine flags
-	isGroup = false,            -- Whether it's parsing a group
-	isAlternate = false,        -- Whether it's parsing an alternate branch
-	isBranchReset = false,      -- Whether it's inside a branch reset scope
-	index = 1,                  -- Token pointer
-	patternChars = {},          -- Split expression characters (or strings for UTF-8)
-	patternLength = 0,          -- Length of pattern characters
-	initialGroupIndex = 0,      -- Starting group index for branching
-	metadata = {                -- Shared parsing metadata
-		groupNames = {},
-		namedReferences = {},
-		namedReferenceIndex = 0,
-		groupIndex = 0,
-		positionCaptureIndex = 0,
-		groupTrees = {},
-	}
+	parser = nil,               -- Parser function used to parse subtrees
+
+	expr = "",                  -- Original pattern or replacement template
+	flags = {},                 -- Active execution flags
+
+	isGroup = false,            -- Whether the current parser scope is a group
+	isAlternate = false,        -- Whether the current parser scope is an alternate branch
+	isBranchReset = false,      -- Whether the current parser scope belongs to a branch-reset group
+
+	initialGroupIndex = 0,      -- Initial capture index for the current branch-reset scope
+
+	metadata = {                -- Shared parsing metadata (inherited by child parser states)
+		groupNames = {},         -- Maps group names to capture indices
+		namedReferences = {},    -- Deferred named references awaiting resolution
+		namedReferenceIndex = 0, -- Number of deferred named references
+
+		groupIndex = 0,          -- Next automatic capture group index
+		positionCaptureIndex = 0,-- Next position capture index
+
+		groupTrees = {},         -- AST of every capturing group (used by recursion)
+	},
+
+	index = 1,                  -- Current parser position within the pattern
+
+	patternChars = {},          -- Pattern split into bytes (or UTF-8 characters)
+	patternLength = 0,          -- Number of entries in patternChars
 }
 ```

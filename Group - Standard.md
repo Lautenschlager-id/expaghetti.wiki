@@ -24,4 +24,8 @@ print(#match.captures) -- 0
 -- Capture reference (checking for repeated words)
 local match = Expaghetti.test("([a-z]+) %1", "hello hello")
 print(match) -- true
+
+-- Position capture
+local match = Expaghetti.match("()world", "hello world")
+print(match.captures[1].value) -- 7
 ```

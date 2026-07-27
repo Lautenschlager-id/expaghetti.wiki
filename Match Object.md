@@ -9,8 +9,8 @@ Match = {
 	start = 1,            -- (integer) Start position of the match in the target string.
 	stop = 5,             -- (integer) End position of the match in the target string.
 	value = "hello",      -- (string) The matched substring.
-	captures = {},        -- (Capture[]) Array of Capture objects, ordered by position.
-	groups = {},          -- (table) Captures organized by group index and name.
+	captures = {},        -- (k: Capture) Array of Capture objects, ordered by position.
+	groups = {},          -- (x: Capture[][]) Captures organized by group index and name. Includes match history.
 }
 ```
 
