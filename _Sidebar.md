@@ -5,7 +5,12 @@
 - [[Anchor]] <sub>^$</sub>
 - [[Character Class]] <sub>%x</sub>
 - [[Flag]] <sub>i, m, n, s, u</sub>
-- [[Group]] <sub>(abc)</sub>
+- [[Group]]
+	- [[Group - Standard|Standard]]
+	- [[Group - Named|Named]]
+	- [[Group - Advanced|Advanced]]
+	- [[Group - Recursive|Recursive]]
+	- [[Group - Modifier|Modifier]]
 - [[Magic Character]] <sub>^.+</sub>
 - [[Quantifier]] <sub>x{1,2}</sub>
 	- [Lazy](Quantifier#lazy) <sub>x+?</sub>

@@ -21,3 +21,14 @@ By using an upper case class, the expected behavior will be exactly the opposite
 | %bxy     | [Balanced Match](Anchor) — matches a sequence starting with `x` and ending with `y`, allowing for nesting.                                                  |
 | %f[set]  | [Frontier Boundary](Anchor) — zero-width assertion that matches when moving from a character not in the set to one in the set.                              |
 | %F[set]  | [Non-Frontier Boundary](Anchor) — zero-width assertion that matches when both sides share the same set membership.                                          |
+
+### Examples
+```lua
+-- Matching only numbers
+local match = Expaghetti.match("%d+", "order 123")
+print(match.value) -- "123"
+
+-- Matching anything but whitespace (using the uppercase counterpart)
+local match = Expaghetti.match("%S+", "hello world")
+print(match.value) -- "hello"
+```

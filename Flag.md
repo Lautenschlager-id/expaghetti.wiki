@@ -20,3 +20,14 @@ Flags can be toggled or scoped within the expression itself using group syntax. 
 
 The `u` flag is not supported as an inline or scoped modifier. Pass it as a
 matcher/parser flag when the whole expression should be interpreted as UTF-8.
+
+### Examples
+```lua
+-- Global flag for case insensitivity
+local pattern = Expaghetti.compile("hello", "i")
+print(pattern:test("HELLO")) -- true
+
+-- Multiline flag alters ^ and $ to match line breaks
+local pattern = Expaghetti.compile("^world$", "m")
+print(pattern:test("hello\nworld\ntoday")) -- true
+```

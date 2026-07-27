@@ -21,3 +21,14 @@ The possessive (atomic) operator `+` modifies quantifiers (`*+`, `++`, `?+`) to 
 - **a+mo** @ `aaamo` → Matches `aaamo`.
 - **a+amo** @ `aaamo` → Doesn't match anything.
 	- Because it captured the `aaa` from `a+` and didn't surrender the last `a` during backtracking to allow the following `a` in the pattern to match.
+
+### Examples
+```lua
+-- Exact quantities
+local match = Expaghetti.match("%d{3}-%d{2}-%d{4}", "123-45-6789")
+print(match.value) -- "123-45-6789"
+
+-- Lazy matching (stops at the first closing bracket instead of the last)
+local match = Expaghetti.match("%[.*?%]", "[link] text [other]")
+print(match.value) -- "[link]"
+```

@@ -19,3 +19,14 @@ Magic characters carry special structural meaning within an expression, unless e
 | {         | Opens a [[Quantifier]].                                                                                                                                       |
 | \|        | Splits/transforms the whole expression into alternatives <sub>(@[[Alternate]])</sub>, where only one needs to match.                                          |
 | }         | Closes a [[Quantifier]].                                                                                                                                      |
+
+### Examples
+```lua
+-- Escaping magic characters to match them literally
+local match = Expaghetti.match("%$100%.00", "Cost is $100.00")
+print(match.value) -- "$100.00"
+
+-- Using the '.' wildcard
+local match = Expaghetti.match("a.c", "abc and axc")
+print(match.value) -- "abc"
+```
